@@ -5,9 +5,11 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.entities.Equipement;
 import tn.esprit.autoloc.entities.Vehicule;
+import tn.esprit.autoloc.entities.enums.StatutVehicule;
 import tn.esprit.autoloc.repositories.EquipementRepository;
 import tn.esprit.autoloc.repositories.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -103,5 +105,41 @@ public class IVehiculeServiceImp implements IVehiculeService {
                             + " | Statut : " + v.getStatut()
             );
         }
+    }
+    // Scénario 1 : Recherche par marque exacte
+    @Override
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Scénario 5 : Recherche par marque contenant une chaîne
+    @Override
+    public List<Vehicule> rechercherParMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    // Scénario 8 : Recherche des véhicules avec un tarif supérieur à 100 DT
+    @Override
+    public List<Vehicule> rechercherTarifSuperieurA100() {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(
+                BigDecimal.valueOf(100)
+        );
+    }
+
+    // Scénario 11 : Recherche par marque et statut DISPONIBLE
+    @Override
+    public List<Vehicule> rechercherDisponiblesParMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(
+                marque,
+                StatutVehicule.DISPONIBLE
+        );
+    }
+
+    // Scénario 17 : Véhicules disponibles triés par tarif croissant
+    @Override
+    public List<Vehicule> rechercherDisponiblesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(
+                StatutVehicule.DISPONIBLE
+        );
     }
 }

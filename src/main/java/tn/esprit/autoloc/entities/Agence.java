@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,6 +26,7 @@ public class Agence {
      Long telephone;
 
      @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
+     @JsonIgnore
      List<Vehicule> vehicules;
      @OneToMany( mappedBy = "agence")
      List<Employe> employes;

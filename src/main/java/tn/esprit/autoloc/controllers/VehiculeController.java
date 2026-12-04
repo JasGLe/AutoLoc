@@ -53,4 +53,33 @@ public class VehiculeController {
 
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
     }
+    // Scénario 1
+    @GetMapping("/marque")
+    public List<Vehicule> rechercherParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherParMarque(marque);
+    }
+
+    // Scénario 5
+    @GetMapping("/marque/contient")
+    public List<Vehicule> rechercherParMarqueContenant(@RequestParam String chaine) {
+        return vehiculeService.rechercherParMarqueContenant(chaine);
+    }
+
+    // Scénario 8
+    @GetMapping("/tarif/superieur-100")
+    public List<Vehicule> rechercherTarifSuperieurA100() {
+        return vehiculeService.rechercherTarifSuperieurA100();
+    }
+
+    // Scénario 11
+    @GetMapping("/disponibles/marque")
+    public List<Vehicule> rechercherDisponiblesParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherDisponiblesParMarque(marque);
+    }
+
+    // Scénario 17
+    @GetMapping("/disponibles/tarif-croissant")
+    public List<Vehicule> rechercherDisponiblesParTarifCroissant() {
+        return vehiculeService.rechercherDisponiblesParTarifCroissant();
+    }
 }

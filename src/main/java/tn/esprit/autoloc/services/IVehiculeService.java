@@ -10,4 +10,18 @@ public interface IVehiculeService {
     Vehicule consulterVehiculeById(Long idVehicule);
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+    // Scénario 1
+    List<Vehicule> rechercherParMarque(String marque);
+
+    // Scénario 5
+    List<Vehicule> rechercherParMarqueContenant(String chaine);
+
+    // Scénario 8
+    List<Vehicule> rechercherTarifSuperieurA100();
+
+    // Scénario 11
+    List<Vehicule> rechercherDisponiblesParMarque(String marque);
+
+    // Scénario 17
+    List<Vehicule> rechercherDisponiblesParTarifCroissant();
 }
