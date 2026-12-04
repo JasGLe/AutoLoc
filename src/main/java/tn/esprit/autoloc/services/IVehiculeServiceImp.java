@@ -142,4 +142,13 @@ public class IVehiculeServiceImp implements IVehiculeService {
                 StatutVehicule.DISPONIBLE
         );
     }
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
+    
 }

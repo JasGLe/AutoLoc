@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,10 +25,13 @@ public class Reservation {
     StatusReservation status;
 
     @ManyToOne
+    @JsonIgnore
     Vehicule vehicule;
     @OneToOne
+    @JsonIgnore
     Contrat contrat;
     @ManyToOne
+    @JsonIgnore
     Client client;
 
 

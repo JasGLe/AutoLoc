@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.autoloc.entities.Vehicule;
 import tn.esprit.autoloc.entities.enums.StatutVehicule;
 
@@ -22,4 +24,12 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 17 : Véhicules disponibles triés par tarif croissant
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    @Query("SELECT v.agence.idAgence, COUNT(v) " +
+            "FROM Vehicule v " +
+            "GROUP BY v.agence.idAgence")
+    List<Object[]> countVehiculesByAgence();
 }

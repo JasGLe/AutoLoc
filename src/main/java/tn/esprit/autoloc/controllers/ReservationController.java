@@ -37,4 +37,13 @@ public class ReservationController {
     public List<Reservation> consulterReservations() {
         return reservationService.consulterReservations();
     }
+
+    @GetMapping("/client/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+    @GetMapping("/count-by-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
 }

@@ -82,4 +82,12 @@ public class VehiculeController {
     public List<Vehicule> rechercherDisponiblesParTarifCroissant() {
         return vehiculeService.rechercherDisponiblesParTarifCroissant();
     }
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }

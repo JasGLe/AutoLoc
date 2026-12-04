@@ -24,4 +24,8 @@ public interface IVehiculeService {
 
     // Scénario 17
     List<Vehicule> rechercherDisponiblesParTarifCroissant();
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
+    List<Object[]> countVehiculesByAgence();
 }
