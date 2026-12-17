@@ -1,15 +1,17 @@
 package tn.esprit.autoloc.services;
 
 
+import tn.esprit.autoloc.DTO.ClientRequestDto;
+import tn.esprit.autoloc.DTO.ClientResponseDto;
 import tn.esprit.autoloc.entities.Client;
 
 import java.util.List;
 
 public interface IClientService {
-    Client ajouterClient(Client client);
+    ClientResponseDto ajouterClient(ClientRequestDto dto);
     Client modifierClient(Client client);
     List<Client> consulterClients();
-    Client consulterClientById(Long idClient);
+    ClientResponseDto consulterClientById(Long idClient);
     void supprimerClient(Long idClient);
 
 }
